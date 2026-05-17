@@ -1,0 +1,7 @@
+clang
+ddcutil
+gnome-calculator
+gnome-clocks
+tree
+vivaldi
+vivaldi-ffmpeg-codecs

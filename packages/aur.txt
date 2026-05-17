@@ -1,0 +1,3 @@
+ab-download-manager-bin
+awatcher-bundle-bin
+freetube-bin

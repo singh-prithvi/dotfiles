@@ -1,0 +1,657 @@
+{
+  "categories": [
+    {
+      "data": {
+        "color": "#0F0",
+        "score": 10
+      },
+      "id": 0,
+      "name": [
+        "Work"
+      ],
+      "rule": {
+        "regex": "Google Docs|libreoffice|ReText",
+        "type": "regex"
+      },
+      "name_pretty": "Work",
+      "subname": "Work",
+      "parent": null,
+      "depth": 0
+    },
+    {
+      "id": 1,
+      "name": [
+        "Work",
+        "Programming"
+      ],
+      "rule": {
+        "regex": "GitHub|Stack Overflow|BitBucket|Gitlab|vim|Spyder|kate|Ghidra|Scite",
+        "type": "regex"
+      },
+      "name_pretty": "Work>Programming",
+      "subname": "Programming",
+      "parent": [
+        "Work"
+      ],
+      "depth": 1
+    },
+    {
+      "id": 2,
+      "name": [
+        "Work",
+        "Programming",
+        "ActivityWatch"
+      ],
+      "rule": {
+        "ignore_case": true,
+        "regex": "ActivityWatch|aw-",
+        "type": "regex"
+      },
+      "name_pretty": "Work>Programming>ActivityWatch",
+      "subname": "ActivityWatch",
+      "parent": [
+        "Work",
+        "Programming"
+      ],
+      "depth": 2
+    },
+    {
+      "id": 3,
+      "name": [
+        "Work",
+        "Image"
+      ],
+      "rule": {
+        "regex": "GIMP|Inkscape",
+        "type": "regex"
+      },
+      "name_pretty": "Work>Image",
+      "subname": "Image",
+      "parent": [
+        "Work"
+      ],
+      "depth": 1
+    },
+    {
+      "id": 4,
+      "name": [
+        "Work",
+        "Video"
+      ],
+      "rule": {
+        "regex": "Kdenlive",
+        "type": "regex"
+      },
+      "name_pretty": "Work>Video",
+      "subname": "Video",
+      "parent": [
+        "Work"
+      ],
+      "depth": 1
+    },
+    {
+      "id": 5,
+      "name": [
+        "Work",
+        "Audio"
+      ],
+      "rule": {
+        "regex": "Audacity",
+        "type": "regex"
+      },
+      "name_pretty": "Work>Audio",
+      "subname": "Audio",
+      "parent": [
+        "Work"
+      ],
+      "depth": 1
+    },
+    {
+      "id": 6,
+      "name": [
+        "Work",
+        "3D"
+      ],
+      "rule": {
+        "regex": "Blender",
+        "type": "regex"
+      },
+      "name_pretty": "Work>3D",
+      "subname": "3D",
+      "parent": [
+        "Work"
+      ],
+      "depth": 1
+    },
+    {
+      "data": {
+        "color": "#F33"
+      },
+      "id": 7,
+      "name": [
+        "Media"
+      ],
+      "rule": {
+        "type": "none"
+      },
+      "name_pretty": "Media",
+      "subname": "Media",
+      "parent": null,
+      "depth": 0
+    },
+    {
+      "data": {
+        "color": "#F80"
+      },
+      "id": 8,
+      "name": [
+        "Media",
+        "Games"
+      ],
+      "rule": {
+        "regex": "Minecraft|RimWorld",
+        "type": "regex"
+      },
+      "name_pretty": "Media>Games",
+      "subname": "Games",
+      "parent": [
+        "Media"
+      ],
+      "depth": 1
+    },
+    {
+      "data": {
+        "color": "#F33"
+      },
+      "id": 9,
+      "name": [
+        "Media",
+        "Video"
+      ],
+      "rule": {
+        "regex": "YouTube|Plex|VLC",
+        "type": "regex"
+      },
+      "name_pretty": "Media>Video",
+      "subname": "Video",
+      "parent": [
+        "Media"
+      ],
+      "depth": 1
+    },
+    {
+      "data": {
+        "color": "#FCC400"
+      },
+      "id": 10,
+      "name": [
+        "Media",
+        "Social Media"
+      ],
+      "rule": {
+        "ignore_case": true,
+        "regex": "reddit|Facebook|Twitter|Instagram|devRant",
+        "type": "regex"
+      },
+      "name_pretty": "Media>Social Media",
+      "subname": "Social Media",
+      "parent": [
+        "Media"
+      ],
+      "depth": 1
+    },
+    {
+      "data": {
+        "color": "#A8FC00"
+      },
+      "id": 11,
+      "name": [
+        "Media",
+        "Music"
+      ],
+      "rule": {
+        "ignore_case": true,
+        "regex": "Spotify|Deezer",
+        "type": "regex"
+      },
+      "name_pretty": "Media>Music",
+      "subname": "Music",
+      "parent": [
+        "Media"
+      ],
+      "depth": 1
+    },
+    {
+      "data": {
+        "color": "#9FF"
+      },
+      "id": 12,
+      "name": [
+        "Comms"
+      ],
+      "rule": {
+        "type": "none"
+      },
+      "name_pretty": "Comms",
+      "subname": "Comms",
+      "parent": null,
+      "depth": 0
+    },
+    {
+      "id": 13,
+      "name": [
+        "Comms",
+        "IM"
+      ],
+      "rule": {
+        "regex": "Messenger|Telegram|Signal|WhatsApp|Rambox|Slack|Riot|Element|Discord|Nheko|NeoChat|Mattermost",
+        "type": "regex"
+      },
+      "name_pretty": "Comms>IM",
+      "subname": "IM",
+      "parent": [
+        "Comms"
+      ],
+      "depth": 1
+    },
+    {
+      "id": 14,
+      "name": [
+        "Comms",
+        "Email"
+      ],
+      "rule": {
+        "regex": "Gmail|Thunderbird|mutt|alpine",
+        "type": "regex"
+      },
+      "name_pretty": "Comms>Email",
+      "subname": "Email",
+      "parent": [
+        "Comms"
+      ],
+      "depth": 1
+    },
+    {
+      "data": {
+        "color": "#CCC"
+      },
+      "id": 15,
+      "name": [
+        "Uncategorized"
+      ],
+      "rule": {
+        "type": "none"
+      },
+      "name_pretty": "Uncategorized",
+      "subname": "Uncategorized",
+      "parent": null,
+      "depth": 0
+    },
+    {
+      "data": {},
+      "id": 16,
+      "name": [
+        "Work",
+        "Programming",
+        "C++"
+      ],
+      "rule": {
+        "ignore_case": true,
+        "regex": "cpp|c\\+\\+|clang|gcc|g\\+\\+|cmake|makefile",
+        "type": "regex"
+      },
+      "name_pretty": "Work>Programming>C++",
+      "subname": "C++",
+      "parent": [
+        "Work",
+        "Programming"
+      ],
+      "depth": 2
+    },
+    {
+      "data": {},
+      "id": 17,
+      "name": [
+        "Work",
+        "Programming",
+        "Linux"
+      ],
+      "rule": {
+        "ignore_case": true,
+        "regex": "linux|hyprland|wayland|xorg|systemd|bash|zsh|fish|arch",
+        "type": "regex"
+      },
+      "name_pretty": "Work>Programming>Linux",
+      "subname": "Linux",
+      "parent": [
+        "Work",
+        "Programming"
+      ],
+      "depth": 2
+    },
+    {
+      "data": {},
+      "id": 18,
+      "name": [
+        "Work",
+        "Programming",
+        "Browser Docs"
+      ],
+      "rule": {
+        "ignore_case": true,
+        "regex": "developer\\.mozilla|cppreference|readthedocs|wiki|vivaldi-chatgpt.com",
+        "type": "regex"
+      },
+      "name_pretty": "Work>Programming>Browser Docs",
+      "subname": "Browser Docs",
+      "parent": [
+        "Work",
+        "Programming"
+      ],
+      "depth": 2
+    },
+    {
+      "data": {},
+      "id": 19,
+      "name": [
+        "Media",
+        "Video",
+        "Anime"
+      ],
+      "rule": {
+        "ignore_case": true,
+        "regex": "crunchyroll|aniwatch|anime",
+        "type": "regex"
+      },
+      "name_pretty": "Media>Video>Anime",
+      "subname": "Anime",
+      "parent": [
+        "Media",
+        "Video"
+      ],
+      "depth": 2
+    },
+    {
+      "data": {},
+      "id": 20,
+      "name": [
+        "Media",
+        "Reading"
+      ],
+      "rule": {
+        "ignore_case": true,
+        "regex": "zathura|okular|evince|pdf",
+        "type": "regex"
+      },
+      "name_pretty": "Media>Reading",
+      "subname": "Reading",
+      "parent": [
+        "Media"
+      ],
+      "depth": 1
+    },
+    {
+      "data": {},
+      "id": 21,
+      "name": [
+        "Work",
+        "Programming",
+        "AI Coding"
+      ],
+      "rule": {
+        "ignore_case": true,
+        "regex": "cursor|windsurf|cline|copilot",
+        "type": "regex"
+      },
+      "name_pretty": "Work>Programming>AI Coding",
+      "subname": "AI Coding",
+      "parent": [
+        "Work",
+        "Programming"
+      ],
+      "depth": 2
+    },
+    {
+      "data": {},
+      "id": 22,
+      "name": [
+        "Work",
+        "Programming",
+        "System Monitoring"
+      ],
+      "rule": {
+        "ignore_case": true,
+        "regex": "btop|htop|nvtop|mission center",
+        "type": "regex"
+      },
+      "name_pretty": "Work>Programming>System Monitoring",
+      "subname": "System Monitoring",
+      "parent": [
+        "Work",
+        "Programming"
+      ],
+      "depth": 2
+    },
+    {
+      "data": {},
+      "id": 23,
+      "name": [
+        "Media",
+        "Video",
+        "Streaming"
+      ],
+      "rule": {
+        "ignore_case": true,
+        "regex": "netflix|prime video|disney\\+|hotstar",
+        "type": "regex"
+      },
+      "name_pretty": "Media>Video>Streaming",
+      "subname": "Streaming",
+      "parent": [
+        "Media",
+        "Video"
+      ],
+      "depth": 2
+    },
+    {
+      "data": {},
+      "id": 24,
+      "name": [
+        "Work",
+        "Terminal"
+      ],
+      "rule": {
+        "ignore_case": true,
+        "regex": "kitty|foot|alacritty|wezterm|gnome-terminal|konsole|xterm|tilix|terminator|tmux",
+        "type": "regex"
+      },
+      "name_pretty": "Work>Terminal",
+      "subname": "Terminal",
+      "parent": [
+        "Work"
+      ],
+      "depth": 1
+    },
+    {
+      "data": {},
+      "id": 25,
+      "name": [
+        "Media",
+        "Distractions"
+      ],
+      "rule": {
+        "ignore_case": true,
+        "regex": "reddit|instagram|facebook|twitter|x\\.com|discord|9gag|memes|tiktok|snapchat",
+        "type": "regex"
+      },
+      "name_pretty": "Media>Distractions",
+      "subname": "Distractions",
+      "parent": [
+        "Media"
+      ],
+      "depth": 1
+    },
+    {
+      "data": {},
+      "id": 26,
+      "name": [
+        "Media",
+        "Distractions",
+        "Shorts / Reels"
+      ],
+      "rule": {
+        "ignore_case": true,
+        "regex": "youtube.*shorts|instagram.*reel|tiktok",
+        "type": "regex"
+      },
+      "name_pretty": "Media>Distractions>Shorts / Reels",
+      "subname": "Shorts / Reels",
+      "parent": [
+        "Media",
+        "Distractions"
+      ],
+      "depth": 2
+    },
+    {
+      "data": {},
+      "id": 27,
+      "name": [
+        "Media",
+        "Distractions",
+        "Doomscrolling"
+      ],
+      "rule": {
+        "ignore_case": true,
+        "regex": "reddit|twitter|x\\.com|threads|news",
+        "type": "regex"
+      },
+      "name_pretty": "Media>Distractions>Doomscrolling",
+      "subname": "Doomscrolling",
+      "parent": [
+        "Media",
+        "Distractions"
+      ],
+      "depth": 2
+    },
+    {
+      "data": {},
+      "id": 28,
+      "name": [
+        "Work",
+        "Productive YouTube"
+      ],
+      "rule": {
+        "ignore_case": true,
+        "regex": "youtube.*cpp|youtube.*linux|youtube.*programming|youtube.*linus",
+        "type": "regex"
+      },
+      "name_pretty": "Work>Productive YouTube",
+      "subname": "Productive YouTube",
+      "parent": [
+        "Work"
+      ],
+      "depth": 1
+    },
+    {
+      "data": {},
+      "id": 29,
+      "name": [
+        "Media",
+        "Entertainment YouTube"
+      ],
+      "rule": {
+        "ignore_case": true,
+        "regex": "youtube",
+        "type": "regex"
+      },
+      "name_pretty": "Media>Entertainment YouTube",
+      "subname": "Entertainment YouTube",
+      "parent": [
+        "Media"
+      ],
+      "depth": 1
+    },
+    {
+      "data": {},
+      "id": 30,
+      "name": [
+        "Work",
+        "Learning"
+      ],
+      "rule": {
+        "ignore_case": true,
+        "regex": "udemy|coursera|edx|brilliant|freecodecamp",
+        "type": "regex"
+      },
+      "name_pretty": "Work>Learning",
+      "subname": "Learning",
+      "parent": [
+        "Work"
+      ],
+      "depth": 1
+    },
+    {
+      "data": {},
+      "id": 31,
+      "name": [
+        "Work",
+        "Learning",
+        "C++"
+      ],
+      "rule": {
+        "ignore_case": true,
+        "regex": "udemy.*cpp|udemy.*c\\+\\+|c\\+\\+",
+        "type": "regex"
+      },
+      "name_pretty": "Work>Learning>C++",
+      "subname": "C++",
+      "parent": [
+        "Work",
+        "Learning"
+      ],
+      "depth": 2
+    },
+    {
+      "data": {},
+      "id": 32,
+      "name": [
+        "Work",
+        "Learning",
+        "Rust"
+      ],
+      "rule": {
+        "ignore_case": true,
+        "regex": "udemy.*rust|rust",
+        "type": "regex"
+      },
+      "name_pretty": "Work>Learning>Rust",
+      "subname": "Rust",
+      "parent": [
+        "Work",
+        "Learning"
+      ],
+      "depth": 2
+    },
+    {
+      "data": {},
+      "id": 33,
+      "name": [
+        "Work",
+        "Learning",
+        "Python"
+      ],
+      "rule": {
+        "ignore_case": true,
+        "regex": "udemy.*python|python",
+        "type": "regex"
+      },
+      "name_pretty": "Work>Learning>Python",
+      "subname": "Python",
+      "parent": [
+        "Work",
+        "Learning"
+      ],
+      "depth": 2
+    }
+  ]
+}
