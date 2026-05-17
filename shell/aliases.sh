@@ -32,11 +32,11 @@ alias vim='nvim'
 
 # ─── Git ──────────────────────────────────────────────────────────────────────
 alias gs='git status'
-alias ga='git add'
+# alias ga='git add'
 alias gc='git commit'
 alias gp='git push'
 alias gl='git log --oneline --graph --decorate -15'
-alias gd='git diff'
+# alias gd='git diff'
 alias gco='git checkout'
 alias gb='git branch'
 

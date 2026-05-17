@@ -17,3 +17,5 @@ source ~/.local/share/omarchy/default/bash/rc
 # ─── Machine-specific overrides ───────────────────────────────────────────────
 # ~/.dotfiles/shell/local.sh is gitignored — safe for tokens, host-specific vars
 [ -f ~/.dotfiles/shell/local.sh ] && source ~/.dotfiles/shell/local.sh
+
+true
