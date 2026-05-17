@@ -18,7 +18,14 @@ local function run_file_in_chan(chan, file, ft)
     vim.fn.chansend(chan, "echo 'Running: " .. file .. "'\n")
 
     if ft == "cpp" then
-        vim.fn.chansend(chan, "g++ " .. file .. " -o out && ./out\n")
+        local exe = vim.fn.expand("~/temp/") .. vim.fn.expand("%:t:r")
+
+        vim.fn.mkdir(vim.fn.expand("~/temp"), "p")
+
+        vim.fn.chansend(
+            chan,
+            "g++ -g " .. file .. " -o " .. vim.fn.shellescape(exe) .. " && " .. vim.fn.shellescape(exe) .. "\n"
+        )
     elseif ft == "python" then
         vim.fn.chansend(chan, "python3 " .. file .. "\n")
     elseif ft == "rust" then
