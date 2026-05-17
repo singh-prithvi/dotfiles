@@ -1,7 +1,26 @@
-clang
-ddcutil
+# packages/pacman.txt — Core pacman packages
+# Format: one package per line, comments with #
+# Install: sudo pacman -S --needed $(grep -v '#' pacman.txt | grep -v '^$')
+
+# ─── Development ──────────────────────────────────────────────────────────────
+clang           # C/C++ compiler + clangd LSP backend
+
+# ─── Display Control ──────────────────────────────────────────────────────────
+ddcutil         # DDC/CI monitor brightness control (used by 60_display.conf)
+
+# ─── GNOME Apps (used standalone on Hyprland) ─────────────────────────────────
 gnome-calculator
 gnome-clocks
-tree
+
+# ─── Terminal Utilities ───────────────────────────────────────────────────────
+tree            # Directory tree viewer
+fzf             # Fuzzy finder (used by shell functions)
+ripgrep         # Fast grep (rg), used by shell functions + nvim
+btop            # System monitor (better htop)
+
+# ─── File Management ──────────────────────────────────────────────────────────
+rsync           # Used by backup.sh
+
+# ─── Browser ──────────────────────────────────────────────────────────────────
 vivaldi
-vivaldi-ffmpeg-codecs
+vivaldi-ffmpeg-codecs   # Enables H.264/AAC in Vivaldi

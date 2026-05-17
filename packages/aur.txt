@@ -1,3 +1,12 @@
+# packages/aur.txt — AUR packages
+# Requires: yay or paru
+# Install: yay -S --needed $(grep -v '#' aur.txt | grep -v '^$')
+
+# ─── Download Manager ─────────────────────────────────────────────────────────
 ab-download-manager-bin
-awatcher-bundle-bin
-freetube-bin
+
+# ─── ActivityWatch ────────────────────────────────────────────────────────────
+awatcher-bundle-bin     # ActivityWatch watcher daemon (autostarted via hypr/autostart.conf)
+
+# ─── Media ────────────────────────────────────────────────────────────────────
+freetube-bin            # YouTube client (privacy-respecting)

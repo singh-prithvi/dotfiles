@@ -1,0 +1,2 @@
+# This file keeps the backups/ directory tracked in git.
+# The contents of backups/ are gitignored (see ../.gitignore).

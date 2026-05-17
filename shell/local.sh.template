@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# shell/local.sh.template — Machine-specific shell overrides
+#
+# INSTRUCTIONS:
+#   cp ~/.dotfiles/shell/local.sh.template ~/.dotfiles/shell/local.sh
+#   Edit local.sh with your machine-specific settings.
+#   local.sh is gitignored — safe for private values.
+#
+# This file is sourced LAST in .bashrc, so it can override anything.
+
+# ─── Examples (uncomment and adapt) ──────────────────────────────────────────
+
+# Machine identifier (useful for conditional logic)
+# export MACHINE="home-desktop"   # or "work-laptop", "server", etc.
+
+# Work proxy
+# export http_proxy="http://proxy.company.com:8080"
+# export https_proxy="$http_proxy"
+
+# Private API keys (never put in the main repo)
+# export ANTHROPIC_API_KEY="sk-..."
+# export GITHUB_TOKEN="ghp_..."
+# export OPENAI_API_KEY="sk-..."
+
+# Host-specific aliases
+# alias vpn="sudo openconnect vpn.company.com"
+# alias work='cd ~/work/projects'
+
+# Different Python version on this machine
+# export PATH="$HOME/.pyenv/bin:$PATH"
+# eval "$(pyenv init -)"
+
+# NVM (lazy load — don't slow down shell startup)
+# export NVM_DIR="$HOME/.nvm"
+# [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"

@@ -1,0 +1,9 @@
+# packages/flatpak.txt — Flatpak packages (from Flathub)
+# Requires: flatpak + flathub remote configured
+# Setup: flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+
+# ─── Add Flatpak apps here as needed ──────────────────────────────────────────
+# Example:
+# org.signal.Signal
+# com.spotify.Client
+# org.videolan.VLC

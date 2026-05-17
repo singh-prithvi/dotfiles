@@ -1,0 +1,8 @@
+# packages/python.txt — Python packages (pip --user)
+# Install: pip3 install --user -r python.txt
+
+# ─── Add Python tools here as needed ──────────────────────────────────────────
+# Example:
+# black          # Python formatter
+# ruff           # Fast Python linter
+# ipython        # Better Python REPL
