@@ -16,15 +16,18 @@ Designed for fast deployment on any new machine. Clone once, run one command, do
 
 ## Quick Install (New Machine)
 
+**Full guide:** [`docs/INSTALLATION.md`](docs/INSTALLATION.md)
+
 ```bash
 git clone git@github.com:singh-prithvi/dotfiles.git ~/.dotfiles
 ~/.dotfiles/scripts/bootstrap.sh
 ```
 
 `bootstrap.sh` will:
-1. Install all packages from `packages/` lists
-2. Create symlinks for all configs
-3. Run a post-install health check
+1. Verify Omarchy is installed
+2. Install all packages from `packages/` lists
+3. Create symlinks for all configs
+4. Run a post-install health check
 
 For just symlinking (if packages are already installed):
 ```bash
@@ -95,10 +98,14 @@ Full binding reference: `docs/keybindings.md`
 | `update.sh` | Pull latest + re-apply symlinks + sync packages |
 | `backup.sh` | Timestamped rsync backup to `~/backup/` |
 | `dotpush.sh` | Stage, commit, and push dotfiles |
+| `dotsync.sh` | Show symlink status (read-only diagnostic) |
 | `system-check.sh` | Verify all symlinks, packages, and configs are healthy |
 | `cpp-run.sh` | Compile and run a single C++ file |
 | `extract.sh` | Universal archive extractor |
 | `temp-clean.sh` | Clean old cache and temp files |
+| `ddc-dp1.sh` | Switch monitor inputs to DisplayPort (SUPER+F1) |
+| `ddc-hdmi.sh` | Switch monitor inputs to HDMI (SUPER+F2) |
+| `ddc-both.sh` | Enable both monitors on their expected inputs (SUPER+F3) |
 
 ---
 

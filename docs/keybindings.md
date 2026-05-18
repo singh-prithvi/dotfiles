@@ -93,3 +93,20 @@ Omarchy defaults are loaded first; these files override or extend them.
 | `<leader>tc` | normal | Smart close buffer |
 | `<leader>1–9` | normal | Go to buffer by number |
 | `<leader>r` | n/v | SnipRun current line/selection |
+| `<leader>y` | n/v | Yank to system clipboard |
+| `<leader>Y` | n | Yank line to system clipboard |
+| `<leader>p` | v | Paste without overwriting register |
+| `Alt+H/L` | normal | Previous / next buffer |
+| `<C-d>/<C-u>` | normal | Scroll half-page (cursor centred) |
+
+### Debugging (C/C++)
+
+| Key | Action |
+|-----|--------|
+| `F6` | Toggle breakpoint + start debugger |
+| `<leader>dt` | Toggle breakpoint |
+| `<leader>dc` | Continue |
+| `<leader>do` | Step over |
+| `<leader>di` | Step into |
+| `<leader>dO` | Step out |
+| `<leader>dx` | Terminate session |

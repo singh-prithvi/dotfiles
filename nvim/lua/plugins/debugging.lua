@@ -11,13 +11,19 @@ return {
 
         local dap, dapui = require("dap"), require("dapui")
 
-        -- codelldb adapter
+        -- ─── codelldb adapter ──────────────────────────────────────────────
+        -- codelldb is installed by Mason (see lsp.lua ensure_installed).
+        -- Mason path: ~/.local/share/nvim/mason/bin/codelldb
         dap.adapters.codelldb = {
-            type = "executable",
-            command = "codelldb",
+            type = "server",
+            port = "${port}",
+            executable = {
+                command = vim.fn.stdpath("data") .. "/mason/bin/codelldb",
+                args = { "--port", "${port}" },
+            },
         }
 
-        -- C / C++ debugger config
+        -- ─── C / C++ debugger config ───────────────────────────────────────
         dap.configurations.cpp = {
             {
                 name = "Launch file",
@@ -25,6 +31,7 @@ return {
                 request = "launch",
 
                 program = function()
+                    -- Compiles to ~/temp/<filename> (same dir nvim F5 runner uses)
                     local file = vim.fn.expand("%:p:r")
                     local exe = vim.fn.expand("~/temp/") .. vim.fn.expand("%:t:r")
 
@@ -41,7 +48,6 @@ return {
                     end
 
                     print("Compilation successful")
-
                     return exe
                 end,
 
@@ -50,32 +56,24 @@ return {
             },
         }
 
+        -- C shares C++ config
         dap.configurations.c = dap.configurations.cpp
 
-        -- dap-ui auto open/close
-        dap.listeners.before.attach.dapui_config = function()
-            dapui.open()
-        end
+        -- ─── dap-ui auto open/close ────────────────────────────────────────
+        dap.listeners.before.attach.dapui_config    = function() dapui.open() end
+        dap.listeners.before.launch.dapui_config    = function() dapui.open() end
+        dap.listeners.before.event_terminated.dapui_config = function() dapui.close() end
+        dap.listeners.before.event_exited.dapui_config     = function() dapui.close() end
 
-        dap.listeners.before.launch.dapui_config = function()
-            dapui.open()
-        end
+        -- ─── Keymaps ──────────────────────────────────────────────────────
+        vim.keymap.set("n", "<Leader>dt", ":DapToggleBreakpoint<CR>",  { desc = "Toggle breakpoint" })
+        vim.keymap.set("n", "<Leader>dc", ":DapContinue<CR>",          { desc = "Continue" })
+        vim.keymap.set("n", "<Leader>dx", ":DapTerminate<CR>",         { desc = "Terminate session" })
+        vim.keymap.set("n", "<Leader>do", ":DapStepOver<CR>",          { desc = "Step over" })
+        vim.keymap.set("n", "<Leader>di", ":DapStepInto<CR>",          { desc = "Step into" })
+        vim.keymap.set("n", "<Leader>dO", ":DapStepOut<CR>",           { desc = "Step out" })
 
-        dap.listeners.before.event_terminated.dapui_config = function()
-            dapui.close()
-        end
-
-        dap.listeners.before.event_exited.dapui_config = function()
-            dapui.close()
-        end
-
-        -- keymaps
-        vim.keymap.set("n", "<Leader>dt", ":DapToggleBreakpoint<CR>")
-        vim.keymap.set("n", "<Leader>dc", ":DapContinue<CR>")
-        vim.keymap.set("n", "<Leader>dx", ":DapTerminate<CR>")
-        vim.keymap.set("n", "<Leader>do", ":DapStepOver<CR>")
-
-        -- F6 = breakpoint + start debugger
+        -- F6 = toggle breakpoint + start debugger
         vim.keymap.set("n", "<F6>", function()
             dap.toggle_breakpoint()
             dap.continue()

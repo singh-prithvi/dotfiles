@@ -34,5 +34,5 @@ export HISTFILESIZE=20000
 export HISTCONTROL="ignoredups:erasedups"
 
 # ─── Machine-Specific Overrides ───────────────────────────────────────────────
-# Create ~/.dotfiles/shell/local.sh for machine-specific exports (gitignored)
-[[ -f "$HOME/.dotfiles/shell/local.sh" ]] && source "$HOME/.dotfiles/shell/local.sh"
+# NOTE: local.sh is sourced in .bashrc (after all other dotfiles), not here.
+# This avoids double-sourcing. Edit ~/.dotfiles/shell/local.sh for host-specific vars.

@@ -1,25 +1,37 @@
 # packages/pacman.txt — Core pacman packages
-# Format: one package per line, comments with #
-# Install: sudo pacman -S --needed $(grep -v '#' pacman.txt | grep -v '^$')
+# Format: one package per line (inline comments OK), blank lines ignored
+# Install: sudo pacman -S --needed $(grep -v '^\s*#' pacman.txt | grep -v '^\s*$' | awk '{print $1}')
+
+# ─── Editor ───────────────────────────────────────────────────────────────────
+neovim          # Primary editor (LazyVim config in nvim/)
 
 # ─── Development ──────────────────────────────────────────────────────────────
 clang           # C/C++ compiler + clangd LSP backend
+gcc             # GNU C/C++ compiler (g++ used by nvim runner + cpp-run.sh)
+
+# ─── Terminal ─────────────────────────────────────────────────────────────────
+foot            # Wayland-native terminal (used for floating-term binding)
 
 # ─── Display Control ──────────────────────────────────────────────────────────
-ddcutil         # DDC/CI monitor brightness control (used by 60_display.conf)
+ddcutil         # DDC/CI monitor brightness + input switching (used by 60_display.conf)
 
 # ─── GNOME Apps (used standalone on Hyprland) ─────────────────────────────────
 gnome-calculator
 gnome-clocks
 
 # ─── Terminal Utilities ───────────────────────────────────────────────────────
-tree            # Directory tree viewer
-fzf             # Fuzzy finder (used by shell functions)
-ripgrep         # Fast grep (rg), used by shell functions + nvim
+eza             # Modern ls replacement (used by shell/aliases.sh)
+bat             # Syntax-highlighted cat (used by shell/functions.sh rgv preview)
+fzf             # Fuzzy finder (used by fv/rgv functions)
+ripgrep         # Fast grep (rg), used by rgv function + nvim telescope
 btop            # System monitor (better htop)
+tree            # Directory tree viewer
 
 # ─── File Management ──────────────────────────────────────────────────────────
 rsync           # Used by backup.sh
+
+# ─── Clipboard (Wayland) ──────────────────────────────────────────────────────
+wl-clipboard    # wl-copy / wl-paste (used by shell/aliases.sh clip/paste)
 
 # ─── Browser ──────────────────────────────────────────────────────────────────
 vivaldi
