@@ -339,7 +339,7 @@
       ],
       "rule": {
         "ignore_case": true,
-        "regex": "developer\\.mozilla|cppreference|readthedocs|wiki|vivaldi-chatgpt.com",
+        "regex": "developer\\.mozilla|cppreference|readthedocs|wiki",
         "type": "regex"
       },
       "name_pretty": "Work>Programming>Browser Docs",
@@ -570,88 +570,6 @@
         "Media"
       ],
       "depth": 1
-    },
-    {
-      "data": {},
-      "id": 30,
-      "name": [
-        "Work",
-        "Learning"
-      ],
-      "rule": {
-        "ignore_case": true,
-        "regex": "udemy|coursera|edx|brilliant|freecodecamp",
-        "type": "regex"
-      },
-      "name_pretty": "Work>Learning",
-      "subname": "Learning",
-      "parent": [
-        "Work"
-      ],
-      "depth": 1
-    },
-    {
-      "data": {},
-      "id": 31,
-      "name": [
-        "Work",
-        "Learning",
-        "C++"
-      ],
-      "rule": {
-        "ignore_case": true,
-        "regex": "udemy.*cpp|udemy.*c\\+\\+|c\\+\\+",
-        "type": "regex"
-      },
-      "name_pretty": "Work>Learning>C++",
-      "subname": "C++",
-      "parent": [
-        "Work",
-        "Learning"
-      ],
-      "depth": 2
-    },
-    {
-      "data": {},
-      "id": 32,
-      "name": [
-        "Work",
-        "Learning",
-        "Rust"
-      ],
-      "rule": {
-        "ignore_case": true,
-        "regex": "udemy.*rust|rust",
-        "type": "regex"
-      },
-      "name_pretty": "Work>Learning>Rust",
-      "subname": "Rust",
-      "parent": [
-        "Work",
-        "Learning"
-      ],
-      "depth": 2
-    },
-    {
-      "data": {},
-      "id": 33,
-      "name": [
-        "Work",
-        "Learning",
-        "Python"
-      ],
-      "rule": {
-        "ignore_case": true,
-        "regex": "udemy.*python|python",
-        "type": "regex"
-      },
-      "name_pretty": "Work>Learning>Python",
-      "subname": "Python",
-      "parent": [
-        "Work",
-        "Learning"
-      ],
-      "depth": 2
     }
   ]
 }
