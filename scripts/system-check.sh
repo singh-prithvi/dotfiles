@@ -57,6 +57,12 @@ for f in autostart.conf bindings.conf envs.conf hypridle.conf hyprland.conf \
           windows.conf xdph.conf; do
     check_symlink "$HOME/.config/hypr/$f" "$DOTFILES/hypr/$f" "hypr/$f"
 done
+
+# Check numbered binding files (bindings/*.conf)
+for f in "$DOTFILES/hypr/bindings/"*.conf; do
+    name=$(basename "$f")
+    check_symlink "$HOME/.config/hypr/bindings/$name" "$f" "hypr/bindings/$name"
+done
 echo
 
 # ─── Omarchy ──────────────────────────────────────────────────────────────────

@@ -37,7 +37,7 @@ return {
 
                     vim.fn.mkdir(vim.fn.expand("~/temp"), "p")
 
-                    local cmd = string.format("g++ -g '%s.cpp' -o '%s'", file, exe)
+                    local cmd = string.format("g++ -std=c++20 -g '%s.cpp' -o '%s'", file, exe)
 
                     print("Compiling...")
                     vim.fn.system(cmd)

@@ -21,7 +21,11 @@ vim.api.nvim_create_autocmd("InsertLeave", {
     end,
 })
 
--- indentation
+-- Per-filetype indentation overrides
+-- C/C++ explicitly set to 8-space tabs to match Linux kernel style.
+-- This FileType autocmd is intentional even though the global default in
+-- options.lua is already 8 — it guards against future global changes and
+-- ensures these filetypes always get this specific width regardless.
 vim.api.nvim_create_autocmd("FileType", {
     pattern = { "c", "cpp" },
     callback = function()

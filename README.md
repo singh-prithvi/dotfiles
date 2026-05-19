@@ -44,12 +44,14 @@ For just symlinking (if packages are already installed):
 ├── scripts/        Utility and deployment scripts (auto-added to PATH)
 ├── packages/       Package lists + install script
 ├── hypr/           Hyprland / hypridle / hyprlock / hyprsunset overrides
+│   └── bindings/   Numbered binding files (00–90, loaded last)
 ├── nvim/           Neovim (LazyVim-based) config
+├── foot/           foot terminal config (placeholder — add foot.ini here)
 ├── ActivityWatch/  ActivityWatch config + category export
-├── config/         Other app configs
-├── themes/         Theme assets
-├── docs/           Documentation
-└── backups/        Local backups (gitignored)
+├── themes/         Theme assets (placeholder)
+├── docs/           Documentation (INSTALLATION.md, keybindings.md)
+├── temp/           Scratch dir for temp files (gitignored except .gitkeep)
+└── backups/        Install logs (gitignored except .gitkeep)
 ```
 
 ---

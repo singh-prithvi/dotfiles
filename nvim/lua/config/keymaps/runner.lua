@@ -24,7 +24,8 @@ local function run_file_in_chan(chan, file, ft)
 
         vim.fn.chansend(
             chan,
-            "g++ -g " .. file .. " -o " .. vim.fn.shellescape(exe) .. " && " .. vim.fn.shellescape(exe) .. "\n"
+            -- Match flags used in cpp-run.sh: c++20 standard, debug info, warnings
+            "g++ -std=c++20 -g -Wall -Wextra " .. file .. " -o " .. vim.fn.shellescape(exe) .. " && " .. vim.fn.shellescape(exe) .. "\n"
         )
     elseif ft == "python" then
         vim.fn.chansend(chan, "python3 " .. file .. "\n")
