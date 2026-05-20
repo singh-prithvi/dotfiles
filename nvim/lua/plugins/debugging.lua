@@ -1,19 +1,143 @@
 return {
     "mfussenegger/nvim-dap",
-
     dependencies = {
         "rcarriga/nvim-dap-ui",
         "nvim-neotest/nvim-nio",
     },
-
     config = function()
         require("dapui").setup()
-
         local dap, dapui = require("dap"), require("dapui")
 
-        -- ─── codelldb adapter ──────────────────────────────────────────────
-        -- codelldb is installed by Mason (see lsp.lua ensure_installed).
-        -- Mason path: ~/.local/share/nvim/mason/bin/codelldb
+        local function find_project_root(dir, marker)
+            local current = dir
+            while true do
+                if vim.fn.filereadable(current .. "/" .. marker) == 1 then
+                    return current
+                end
+                local parent = vim.fn.fnamemodify(current, ":h")
+                if parent == current then
+                    break
+                end
+                current = parent
+            end
+            return nil
+        end
+
+        -- Builds the C/C++ project and returns the absolute path to the binary,
+        -- or nil on failure.  Mirrors the three-tier logic in the F5 runner.
+        local function cpp_build()
+            local abs_file = vim.fn.expand("%:p")
+            local dir = vim.fn.fnamemodify(abs_file, ":h")
+
+            local make_root = find_project_root(dir, "Makefile")
+            if make_root then
+                local mf_q = vim.fn.shellescape(make_root .. "/Makefile")
+                -- Extract TARGET / BINARY / EXE variable; handle =, :=, ?=
+                -- awk {print $1} after sed strips trailing comments or spaces
+                local target = vim.fn.trim(
+                    vim.fn.system(
+                        "grep -E '^(TARGET|BINARY|EXE)[[:space:]]*[:?]?=' "
+                            .. mf_q
+                            .. " | head -1 | sed 's/.*=[[:space:]]*//' | awk '{print $1}'"
+                    )
+                )
+                vim.notify("[dap] Building with make…", vim.log.levels.INFO)
+                vim.fn.system("cd " .. vim.fn.shellescape(make_root) .. " && make")
+                if vim.v.shell_error ~= 0 then
+                    vim.notify("[dap] make failed", vim.log.levels.ERROR)
+                    return nil
+                end
+                if target ~= "" then
+                    return make_root .. "/" .. target
+                end
+                -- No recognisable TARGET variable; ask once — user knows their project
+                return vim.fn.input("Executable: ", make_root .. "/", "file")
+            end
+
+            local cmake_root = find_project_root(dir, "CMakeLists.txt")
+            if cmake_root then
+                local exe = vim.fn.trim(
+                    vim.fn.system(
+                        "awk '/add_executable/{gsub(/[()]/,\" \"); print $2; exit}' "
+                            .. vim.fn.shellescape(cmake_root .. "/CMakeLists.txt")
+                    )
+                )
+                vim.notify("[dap] Building with cmake…", vim.log.levels.INFO)
+                vim.fn.system(
+                    "cd "
+                        .. vim.fn.shellescape(cmake_root)
+                        .. " && cmake -B build -S . -DCMAKE_BUILD_TYPE=Debug -Wno-dev"
+                        .. " && cmake --build build"
+                )
+                if vim.v.shell_error ~= 0 then
+                    vim.notify("[dap] cmake build failed", vim.log.levels.ERROR)
+                    return nil
+                end
+                -- Skip auto-resolve when the name is a CMake variable (e.g. ${PROJECT_NAME})
+                if exe ~= "" and not exe:match("^%$") then
+                    return cmake_root .. "/build/" .. exe
+                end
+                return vim.fn.input("Executable: ", cmake_root .. "/build/", "file")
+            end
+
+            -- Single-file + companion sources (same rules as F5 runner)
+            local stem = vim.fn.fnamemodify(abs_file, ":t:r")
+            local dir_hash = vim.fn.sha256(dir):sub(1, 6)
+            local out = vim.fn.expand("~/temp/") .. stem .. "_" .. dir_hash
+            vim.fn.mkdir(vim.fn.expand("~/temp"), "p")
+
+            local sources = { vim.fn.shellescape(abs_file) }
+            for _, sibling in ipairs(vim.fn.glob(dir .. "/*.cpp", false, true)) do
+                if sibling ~= abs_file then
+                    vim.fn.system(
+                        "grep -qlE 'int[[:space:]]+main|auto[[:space:]]+main' " .. vim.fn.shellescape(sibling)
+                    )
+                    if vim.v.shell_error ~= 0 then
+                        table.insert(sources, vim.fn.shellescape(sibling))
+                    end
+                end
+            end
+
+            vim.notify("[dap] Compiling…", vim.log.levels.INFO)
+            vim.fn.system(
+                "g++ -std=c++20 -g -Wall -Wextra " .. table.concat(sources, " ") .. " -o " .. vim.fn.shellescape(out)
+            )
+            if vim.v.shell_error ~= 0 then
+                vim.notify("[dap] Compilation failed", vim.log.levels.ERROR)
+                return nil
+            end
+            return out
+        end
+
+        -- Builds the Cargo project and returns the path to the debug binary, or nil.
+        -- ${cargo:program} is not supported by nvim-dap core, so we build manually.
+        local function rust_build()
+            local dir = vim.fn.fnamemodify(vim.fn.expand("%:p"), ":h")
+            local cargo_root = find_project_root(dir, "Cargo.toml")
+            if not cargo_root then
+                vim.notify("[dap] No Cargo.toml found", vim.log.levels.ERROR)
+                return nil
+            end
+            local name = vim.fn.trim(
+                vim.fn.system(
+                    "awk -F'\"' '/^name[[:space:]]*=/{print $2; exit}' "
+                        .. vim.fn.shellescape(cargo_root .. "/Cargo.toml")
+                )
+            )
+            if name == "" then
+                vim.notify("[dap] Could not read crate name from Cargo.toml", vim.log.levels.ERROR)
+                return nil
+            end
+            vim.notify("[dap] Building with cargo…", vim.log.levels.INFO)
+            vim.fn.system("cd " .. vim.fn.shellescape(cargo_root) .. " && cargo build")
+            if vim.v.shell_error ~= 0 then
+                vim.notify("[dap] cargo build failed", vim.log.levels.ERROR)
+                return nil
+            end
+            return cargo_root .. "/target/debug/" .. name
+        end
+
+        -- ── codelldb adapter ──────────────────────────────────────────────
         dap.adapters.codelldb = {
             type = "server",
             port = "${port}",
@@ -23,57 +147,58 @@ return {
             },
         }
 
-        -- ─── C / C++ debugger config ───────────────────────────────────────
+        -- ── C / C++ ───────────────────────────────────────────────────────
         dap.configurations.cpp = {
             {
-                name = "Launch file",
+                name = "Launch",
                 type = "codelldb",
                 request = "launch",
-
-                program = function()
-                    -- Compiles to ~/temp/<filename> (same dir nvim F5 runner uses)
-                    local file = vim.fn.expand("%:p:r")
-                    local exe = vim.fn.expand("~/temp/") .. vim.fn.expand("%:t:r")
-
-                    vim.fn.mkdir(vim.fn.expand("~/temp"), "p")
-
-                    local cmd = string.format("g++ -std=c++20 -g '%s.cpp' -o '%s'", file, exe)
-
-                    print("Compiling...")
-                    vim.fn.system(cmd)
-
-                    if vim.v.shell_error ~= 0 then
-                        print("Compilation failed")
-                        return nil
-                    end
-
-                    print("Compilation successful")
-                    return exe
+                program = cpp_build,
+                cwd = function()
+                    local dir = vim.fn.fnamemodify(vim.fn.expand("%:p"), ":h")
+                    return find_project_root(dir, "Makefile") or find_project_root(dir, "CMakeLists.txt") or dir
                 end,
+                stopOnEntry = false,
+            },
+        }
+        dap.configurations.c = dap.configurations.cpp
 
-                cwd = "${workspaceFolder}",
+        -- ── Rust ──────────────────────────────────────────────────────────
+        dap.configurations.rust = {
+            {
+                name = "Launch",
+                type = "codelldb",
+                request = "launch",
+                program = rust_build,
+                cwd = function()
+                    local dir = vim.fn.fnamemodify(vim.fn.expand("%:p"), ":h")
+                    return find_project_root(dir, "Cargo.toml") or dir
+                end,
                 stopOnEntry = false,
             },
         }
 
-        -- C shares C++ config
-        dap.configurations.c = dap.configurations.cpp
+        -- ── dap-ui auto open/close ────────────────────────────────────────
+        dap.listeners.before.attach.dapui_config = function()
+            dapui.open()
+        end
+        dap.listeners.before.launch.dapui_config = function()
+            dapui.open()
+        end
+        dap.listeners.before.event_terminated.dapui_config = function()
+            dapui.close()
+        end
+        dap.listeners.before.event_exited.dapui_config = function()
+            dapui.close()
+        end
 
-        -- ─── dap-ui auto open/close ────────────────────────────────────────
-        dap.listeners.before.attach.dapui_config    = function() dapui.open() end
-        dap.listeners.before.launch.dapui_config    = function() dapui.open() end
-        dap.listeners.before.event_terminated.dapui_config = function() dapui.close() end
-        dap.listeners.before.event_exited.dapui_config     = function() dapui.close() end
-
-        -- ─── Keymaps ──────────────────────────────────────────────────────
-        vim.keymap.set("n", "<Leader>dt", ":DapToggleBreakpoint<CR>",  { desc = "Toggle breakpoint" })
-        vim.keymap.set("n", "<Leader>dc", ":DapContinue<CR>",          { desc = "Continue" })
-        vim.keymap.set("n", "<Leader>dx", ":DapTerminate<CR>",         { desc = "Terminate session" })
-        vim.keymap.set("n", "<Leader>do", ":DapStepOver<CR>",          { desc = "Step over" })
-        vim.keymap.set("n", "<Leader>di", ":DapStepInto<CR>",          { desc = "Step into" })
-        vim.keymap.set("n", "<Leader>dO", ":DapStepOut<CR>",           { desc = "Step out" })
-
-        -- F6 = toggle breakpoint + start debugger
+        -- ── Keymaps ───────────────────────────────────────────────────────
+        vim.keymap.set("n", "<Leader>dt", ":DapToggleBreakpoint<CR>", { desc = "Toggle breakpoint" })
+        vim.keymap.set("n", "<Leader>dc", ":DapContinue<CR>", { desc = "Continue" })
+        vim.keymap.set("n", "<Leader>dx", ":DapTerminate<CR>", { desc = "Terminate session" })
+        vim.keymap.set("n", "<Leader>do", ":DapStepOver<CR>", { desc = "Step over" })
+        vim.keymap.set("n", "<Leader>di", ":DapStepInto<CR>", { desc = "Step into" })
+        vim.keymap.set("n", "<Leader>dO", ":DapStepOut<CR>", { desc = "Step out" })
         vim.keymap.set("n", "<F6>", function()
             dap.toggle_breakpoint()
             dap.continue()
