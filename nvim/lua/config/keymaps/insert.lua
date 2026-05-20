@@ -3,7 +3,8 @@ vim.keymap.set("i", "<C-l>", function()
     local col = vim.fn.col(".")
     local line = vim.api.nvim_get_current_line()
 
-    if line:sub(col, col):match("[%)%}%]\"']") then
+    -- for (), [], {}, <>, "", '', ;
+    if line:sub(col, col):match("[%)%}%]%>\"';]") then
         return "<Right>"
     end
 
