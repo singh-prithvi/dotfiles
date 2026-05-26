@@ -19,3 +19,4 @@ source ~/.local/share/omarchy/default/bash/rc
 [ -f ~/.dotfiles/shell/local.sh ] && source ~/.dotfiles/shell/local.sh
 
 true
+export PATH="$PATH:$HOME/go/bin"
