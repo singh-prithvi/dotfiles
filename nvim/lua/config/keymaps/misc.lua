@@ -26,5 +26,3 @@ vim.keymap.set({ "n", "v" }, "<leader>y", '"+y', { desc = "Yank to clipboard" })
 vim.keymap.set("n", "<leader>Y", '"+Y', { desc = "Yank line to clipboard" })
 
 -- ─── Highlight code for visual─────────────────────────────────────────────────
-vim.keymap.set("v", "<leader>hh", ":<C-u>HSHighlight 1<CR>", { silent = true, desc = "Highlight Selection" })
-vim.keymap.set("v", "<leader>hr", ":<C-u>HSRmHighlight<CR>", { silent = true, desc = "Remove Highlight" })
