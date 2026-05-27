@@ -116,7 +116,7 @@ return {
     "I have a plugin that auto-formats on save. It has ruined 3 commits and 2 friendships.",
     "I spent a day writing a script that does exactly what a bash one-liner would have done.",
     "I run my editor in the terminal, in a multiplexer, through SSH, on a machine that's two feet away.",
-    "I customized my notification daemon. I have no one to notify me of anything.",
+    "I customized my notification daemon. I have no one to notify me of anything.  :,)",
     "I use Neovim because I like my tools the way I like my problems: text-based and never fully resolved.",
     "You don't fix bugs, you just make them harder to find.",
     "Your code compiles, but so do bad decisions.",
