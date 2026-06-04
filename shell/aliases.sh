@@ -80,6 +80,12 @@ alias venv='python3 -m venv'
 alias clip='wl-copy'
 alias paste='wl-paste'
 
+# ─── Battery capping ──────────────────────────────────────────────────────────
+alias bat100='echo 100 | sudo tee /sys/class/power_supply/BAT0/charge_control_end_threshold'
+alias bat80='echo 80 | sudo tee /sys/class/power_supply/BAT0/charge_control_end_threshold'
+alias bat60='echo 60 | sudo tee /sys/class/power_supply/BAT0/charge_control_end_threshold'
+alias batcheck='cat /sys/class/power_supply/BAT0/charge_control_end_threshold'
+
 # ─── Misc ─────────────────────────────────────────────────────────────────────
 alias reload='source ~/.bashrc'
 alias path='echo $PATH | tr ":" "\n"'        # print PATH one entry per line
